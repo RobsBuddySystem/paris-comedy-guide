@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects
+/shows    /index.html#shows    200
+/calendar /index.html#calendar 200
+/venues   /index.html#venues   200
+/list     /list-your-show.html 301

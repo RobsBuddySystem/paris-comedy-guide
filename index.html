@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris Comedy Guide — Stand-Up Shows, Open Mics & Improv</title>
+    <meta name="description" content="Find English-language comedy shows in Paris. Stand-up, open mics, improv — updated weekly. The definitive guide to English comedy in Paris.">
+    <meta name="keywords" content="english comedy paris, stand up comedy paris, english open mic paris, comedy shows paris, improv paris, english speaking comedy paris">
+    <meta property="og:title" content="Paris Comedy Guide">
+    <meta property="og:description" content="The definitive guide to English-language comedy shows in Paris. Stand-up, open mics, improv.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://englishcomedyparis.com">
+    <link rel="canonical" href="https://englishcomedyparis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Paris Comedy Guide",
+      "url": "https://englishcomedyparis.com",
+      "description": "The definitive guide to English-language comedy shows in Paris"
+    }
+    </script>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <span class="logo-icon">🎤</span>
+                <span class="logo-text">Paris Comedy <span class="logo-accent">Guide</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#shows" class="nav-link">Shows</a>
+                <a href="#calendar" class="nav-link">Calendar</a>
+                <a href="#venues" class="nav-link">Venues</a>
+                <a href="list-your-show.html" class="nav-link nav-cta">List Your Show</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-tag">🇫🇷 The definitive guide</p>
+            <h1 class="hero-title">Stand-Up Comedy<br><span class="gradient-text">Paris Guide</span></h1>
+            <p class="hero-sub">Stand-up, open mics & improv — every night of the week.<br>Find your next laugh.</p>
+            <div class="hero-actions">
+                <a href="#shows" class="btn btn-primary">Browse Shows</a>
+                <a href="#calendar" class="btn btn-ghost">View Calendar</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-num">7+</span><span class="stat-label">Weekly Shows</span></div>
+                <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Venues</span></div>
+                <div class="stat"><span class="stat-num">100%</span><span class="stat-label">In English</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SHOWS -->
+    <section class="section" id="shows">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">Upcoming Shows</h2>
+                <p class="section-sub">The best English-language comedy in Paris this week</p>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="standup">Stand-Up</button>
+                <button class="filter-btn" data-filter="openmic">Open Mic</button>
+                <button class="filter-btn" data-filter="improv">Improv</button>
+            </div>
+            <div class="shows-grid" id="showsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="section section-alt" id="calendar">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">April 2026</h2>
+                <p class="section-sub">Monthly calendar of English comedy shows in Paris</p>
+            </div>
+            <div class="calendar-nav">
+                <button class="cal-nav-btn" id="calPrev">← Mar</button>
+                <span class="cal-month" id="calMonth">April 2026</span>
+                <button class="cal-nav-btn" id="calNext">May →</button>
+            </div>
+            <div class="calendar" id="calendarGrid">
+                <!-- Populated by JS -->
+            </div>
+            <div class="cal-legend">
+                <span class="legend-item"><span class="legend-dot dot-standup"></span> Stand-Up</span>
+                <span class="legend-item"><span class="legend-dot dot-openmic"></span> Open Mic</span>
+                <span class="legend-item"><span class="legend-dot dot-improv"></span> Improv</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP / VENUES -->
+    <section class="section" id="venues">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">Venue Map</h2>
+                <p class="section-sub">Where English comedy happens in Paris</p>
+            </div>
+            <div class="map-wrapper">
+                <div class="map-container" id="mapContainer">
+                    <img src="https://api.mapbox.com/styles/v1/mapbox/dark-v11/static/2.3488,48.8566,12,0/1200x600@2x?access_token=placeholder&attribution=false" 
+                         alt="Map of comedy venues in Paris" 
+                         class="map-fallback"
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22><rect fill=%22%23191928%22 width=%221200%22 height=%22600%22/><text fill=%22%236c6c8a%22 x=%22600%22 y=%22300%22 text-anchor=%22middle%22 font-size=%2224%22>Interactive map — enable JavaScript</text></svg>'">
+                    <div class="map-overlay" id="mapOverlay">
+                        <div class="venue-pins" id="venuePins"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="venues-list" id="venuesList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-cta">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Run a comedy show in Paris?</h2>
+                <p>Get listed for just <strong>€1/month</strong>. Reach thousands of English-speaking comedy fans looking for shows every week.</p>
+                <a href="list-your-show.html" class="btn btn-primary btn-lg">List Your Show →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">🎤 Paris Comedy Guide</span>
+                    <p class="footer-desc">The definitive guide to English-language comedy in Paris. Updated weekly.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigate</h4>
+                    <a href="#shows">Shows</a>
+                    <a href="#calendar">Calendar</a>
+                    <a href="#venues">Venues</a>
+                    <a href="list-your-show.html">List Your Show</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="https://instagram.com/englishcomedyparis" target="_blank">Instagram</a>
+                    <a href="mailto:hello@englishcomedyparis.com">Email Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Paris Comedy Guide · A <a href="#">RoLeon Labs</a> project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
